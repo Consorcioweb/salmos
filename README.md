@@ -4,12 +4,15 @@ Aplicación web de una sola página con **los 150 Salmos completos** de la
 Biblia, en español. Incluye una ruleta aleatoria, un buscador por número y
 acciones para copiar, imprimir y escuchar cada Salmo en audio.
 
+**Aplicación en línea:** <https://consorcioweb.github.io/salmos/>
+
 > **Realizado por Consorcioweb**
 
 ---
 
 ## Cómo abrir la aplicación
 
+- **En línea:** <https://consorcioweb.github.io/salmos/> (GitHub Pages).
 - **Doble clic en `index.html`**: funciona directamente desde el disco
   (`file://`), sin servidor ni conexión a Internet. Los 150 Salmos viajan
   dentro de `js/datos-salmos.js`.
