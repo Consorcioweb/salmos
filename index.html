@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Salmos: la colección completa de los 150 Salmos de la Biblia (Reina-Valera 1909), con ruleta aleatoria, buscador, copia, impresión y lectura en audio.">
+  <meta name="theme-color" content="#f3ead9">
+  <meta name="author" content="Consorcioweb">
+  <title>Salmos · Los 150 Salmos de la Biblia</title>
+
+  <link rel="icon" type="image/jpeg" href="SalmosLogo.jpg">
+  <link rel="preload" as="image" href="SalmosLogo.jpg">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <script src="js/datos-salmos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ============ ENCABEZADO CON LOGO ============ -->
+  <header class="cabecera" id="inicio">
+    <h1 class="oculto">Salmos — Los 150 Salmos de la Biblia</h1>
+    <figure class="logo-marco">
+      <img class="logo" src="SalmosLogo.jpg"
+           alt="Los 150 Salmos de la Biblia, colección completa: una Biblia abierta junto a una rama de olivo"
+           width="1024" height="970" fetchpriority="high">
+    </figure>
+  </header>
+
+  <!-- ============ INTRODUCCIÓN ============ -->
+  <section class="intro-seccion" aria-label="Introducción">
+    <p class="intro" id="intro">Reencuéntrate con la poesía más profunda y espiritual de las Sagradas Escrituras.
+Esta producción íntegra los 150 Salmos, diseñada específicamente para acompañar tus momentos de oración, estudio o descanso. Desde el célebre Salmo 23 ("El Señor es mi pastor") hasta los himnos de alabanza final, recorre toda la gama de las emociones humanas: la alegría, la angustia, el arrepentimiento y la esperanza inquebrantable.
+ Encuentra la paz.</p>
+    <div class="adorno" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+  </section>
+
+  <main id="contenido">
+    <div class="controles">
+      <!-- ============ RULETA ALEATORIA ============ -->
+      <section class="tarjeta ruleta-tarjeta" aria-labelledby="titulo-ruleta">
+        <h2 id="titulo-ruleta">La ruleta de los Salmos</h2>
+        <p class="ayuda">Deja que el azar elija uno de los 150 Salmos y recíbelo completo.</p>
+
+        <div class="ruleta" id="ruleta-contenedor">
+          <div class="ruleta-lienzo">
+            <canvas id="ruleta" width="720" height="720" aria-hidden="true"></canvas>
+            <div class="ruleta-eje" aria-hidden="true">
+              <small>Salmo</small>
+              <span id="ruleta-numero">—</span>
+            </div>
+          </div>
+          <div class="ruleta-aguja" aria-hidden="true"></div>
+        </div>
+
+        <div class="ruleta-acciones">
+          <button type="button" id="btn-girar" class="boton boton-principal">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 5.2V8l4.2-3.5L12 1z" fill="currentColor"/>
+            </svg>
+            <span id="texto-girar">Girar la ruleta</span>
+          </button>
+
+          <button type="button" id="btn-sonido" class="btn-sonido" aria-pressed="true"
+                  aria-label="Desactivar sonido de la ruleta" title="Sonido de la ruleta: activado">
+            <svg class="icono-sonido-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.5 7.5 0 0 1 0 15.4v2.1a9.5 9.5 0 0 0 0-19.6z" fill="currentColor"/>
+            </svg>
+            <svg class="icono-sonido-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+              <path d="M16.7 8.3 15.3 6.9l-2.3 2.3-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4-2.3-2.3z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <p class="estado" id="estado-ruleta" role="status">150 Salmos te esperan.</p>
+      </section>
+
+      <!-- ============ BÚSQUEDA ESPECÍFICA ============ -->
+      <section class="tarjeta busqueda-tarjeta" aria-labelledby="titulo-busqueda">
+        <h2 id="titulo-busqueda">Buscar un Salmo</h2>
+        <p class="ayuda">Escribe el número del Salmo que quieres leer, del 1 al 150.</p>
+
+        <form id="form-buscar" novalidate>
+          <label class="etiqueta" for="numero-salmo">Número del Salmo</label>
+          <div class="campo-fila">
+            <input id="numero-salmo" name="numero" type="text" inputmode="numeric"
+                   autocomplete="off" maxlength="3" placeholder="Ej. 23"
+                   aria-describedby="error-busqueda pista-busqueda">
+            <button type="submit" class="boton boton-buscar">
+              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="currentColor"/>
+              </svg>
+              Buscar
+            </button>
+          </div>
+          <p class="pista" id="pista-busqueda">Usa las flechas del lector para pasar de un Salmo a otro.</p>
+          <p class="mensaje-error" id="error-busqueda" role="alert"></p>
+        </form>
+
+        <figure class="cita">
+          <blockquote>«Lámpara es á mis pies tu palabra, Y lumbrera á mi camino.»</blockquote>
+          <figcaption>Salmo 119:105</figcaption>
+        </figure>
+
+        <div class="sugerencias" role="group" aria-label="Salmos sugeridos">
+          <span class="sugerencias-titulo">Sugerencias</span>
+          <button type="button" class="chip" data-salmo="23">Salmo 23</button>
+          <button type="button" class="chip" data-salmo="91">Salmo 91</button>
+          <button type="button" class="chip" data-salmo="119">Salmo 119</button>
+          <button type="button" class="chip" data-salmo="150">Salmo 150</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ LECTOR ============ -->
+    <section class="tarjeta lector" id="lector" aria-labelledby="lector-titulo" tabindex="-1">
+      <div class="solo-impresion">
+        <p class="imp-marca">Salmos</p>
+        <p class="imp-fuente">La Santa Biblia · Reina-Valera 1909 (Antigua)</p>
+      </div>
+
+      <div class="numero-decorativo" id="numero-decorativo" aria-hidden="true">1</div>
+
+      <div class="lector-cabecera">
+        <div class="lector-identidad">
+          <p class="lector-etiqueta">Ahora leyendo</p>
+          <h2 id="lector-titulo">Salmo 1</h2>
+          <p class="lector-subtitulo" id="lector-subtitulo"></p>
+        </div>
+        <div class="lector-nav" role="group" aria-label="Navegación entre Salmos">
+          <button type="button" id="btn-anterior" class="boton-icono" aria-label="Salmo anterior" title="Salmo anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="btn-siguiente" class="boton-icono" aria-label="Salmo siguiente" title="Salmo siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 4.6 7.2 6l6 6-6 6 1.4 1.4L16 12z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="acciones" role="group" aria-label="Acciones del Salmo">
+        <button type="button" id="btn-copiar" class="boton boton-accion">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 2h9a2 2 0 0 1 2 2v12h-2V4H8V2zm-3 4h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v14h9V8H5z" fill="currentColor"/>
+          </svg>
+          <span>Copiar</span>
+        </button>
+
+        <button type="button" id="btn-imprimir" class="boton boton-accion">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 2h12v5H6V2zm-2 6h16a2 2 0 0 1 2 2v7h-4v5H6v-5H2v-7a2 2 0 0 1 2-2zm4 9v3h8v-3H8zm10-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="currentColor"/>
+          </svg>
+          <span>Imprimir</span>
+        </button>
+
+        <button type="button" id="btn-escuchar" class="boton boton-accion" aria-pressed="false">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.5 7.5 0 0 1 0 15.4v2.1a9.5 9.5 0 0 0 0-19.6z" fill="currentColor"/>
+          </svg>
+          <span id="texto-escuchar">Escuchar</span>
+        </button>
+
+        <label class="selector-voz" for="selector-voz">
+          <span class="selector-voz-texto">Voz</span>
+          <select id="selector-voz" aria-label="Voz para la lectura en audio">
+            <option value="">Predeterminado Español Neutro</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="lector-texto" id="lector-texto"></div>
+
+      <p class="lector-pie">
+        Texto bíblico: La Santa Biblia · Reina-Valera 1909 (Antigua) ·
+        Fuente: <a href="https://www.wordproject.org/bibles/sp/19/150.htm" target="_blank" rel="noopener noreferrer">wordproject.org</a>
+      </p>
+    </section>
+
+    <!-- ============ ÍNDICE COMPLETO ============ -->
+    <section class="tarjeta indice-tarjeta" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice" class="oculto">Índice completo de los Salmos</h2>
+      <details class="indice" id="indice">
+        <summary>
+          <span class="indice-titulo">Índice completo de los Salmos</span>
+          <span class="indice-cuenta">150</span>
+          <svg class="indice-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 15.5 5.5 9 7 7.5l5 5 5-5L18.5 9z" fill="currentColor"/>
+          </svg>
+        </summary>
+        <div class="indice-grid" id="indice-grid"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="marca-agua" title="Realizado por Consorcioweb">
+      <span>Realizado por Consorcioweb</span>
+    </div>
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <p class="oculto" id="anuncio" aria-live="polite"></p>
+
+  <noscript>
+    <p class="sin-js">Para usar la ruleta, el buscador y la lectura en audio es necesario activar JavaScript.</p>
+  </noscript>
+</body>
+</html>

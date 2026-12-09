@@ -1,0 +1,14 @@
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.log
+
+# Entorno de pruebas local
+.edge-profile/
+raw/
+tools/pruebas/*.png
+node_modules/
+.venv/

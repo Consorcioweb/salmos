@@ -1,0 +1,240 @@
+{
+  "resultados": [
+    {
+      "nombre": "El conjunto de datos contiene 150 Salmos",
+      "ok": true,
+      "detalle": "total=150"
+    },
+    {
+      "nombre": "Ningún Salmo está vacío",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "nombre": "Todos los Salmos tienen versículos",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "nombre": "Numeración 1..150 exacta",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "El índice muestra 150 botones",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "El logo usa SalmosLogo.jpg",
+      "ok": true,
+      "detalle": "SalmosLogo.jpg"
+    },
+    {
+      "nombre": "El logo se cargó correctamente",
+      "ok": true,
+      "detalle": "1024x970"
+    },
+    {
+      "nombre": "La introducción es exactamente la solicitada",
+      "ok": true,
+      "detalle": "435 caracteres"
+    },
+    {
+      "nombre": "Se muestra el Salmo 1 al abrir",
+      "ok": true,
+      "detalle": "{\"titulo\":\"Salmo 1\",\"versiculos\":6,\"subtituloOculto\":true}"
+    },
+    {
+      "nombre": "Buscar 23 muestra el Salmo 23",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "El Salmo 23 conserva su texto",
+      "ok": true,
+      "detalle": "JEHOVÁ es mi pastor; nada me faltará."
+    },
+    {
+      "nombre": "Se muestra el subtítulo del Salmo 23",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "El 151 muestra un mensaje claro",
+      "ok": true,
+      "detalle": "El Salmo 151 no existe. Los Salmos van del 1 al 150."
+    },
+    {
+      "nombre": "Un número inválido no cambia el Salmo mostrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "El 0 muestra un mensaje claro",
+      "ok": true,
+      "detalle": "El Salmo 0 no existe. Los Salmos van del 1 al 150."
+    },
+    {
+      "nombre": "Las letras muestran un mensaje claro",
+      "ok": true,
+      "detalle": "Ingresa solo números, del 1 al 150."
+    },
+    {
+      "nombre": "El campo vacío muestra un mensaje claro",
+      "ok": true,
+      "detalle": "Escribe un número de Salmo entre 1 y 150."
+    },
+    {
+      "nombre": "El Salmo 119 se muestra completo (176 versículos)",
+      "ok": true,
+      "detalle": "176 versículos"
+    },
+    {
+      "nombre": "El Salmo 119 conserva sus 22 secciones acrósticas",
+      "ok": true,
+      "detalle": "22 secciones"
+    },
+    {
+      "nombre": "El eje de la ruleta refleja el Salmo leído",
+      "ok": true,
+      "detalle": "23"
+    },
+    {
+      "nombre": "La aguja de la ruleta apunta al Salmo leído",
+      "ok": true,
+      "detalle": "{\"indice\":22.500004951674384,\"salmo\":23}"
+    },
+    {
+      "nombre": "Existe el control de sonido de la ruleta",
+      "ok": true,
+      "detalle": "{\"existe\":true,\"pressed\":\"true\",\"etiqueta\":\"Desactivar sonido de la ruleta\",\"audio\":true}"
+    },
+    {
+      "nombre": "El sonido de la ruleta se puede silenciar",
+      "ok": true,
+      "detalle": "{\"pressed\":\"false\",\"etiqueta\":\"Activar sonido de la ruleta\"}"
+    },
+    {
+      "nombre": "El sonido de la ruleta se puede reactivar",
+      "ok": true,
+      "detalle": "{\"pressed\":\"true\",\"etiqueta\":\"Desactivar sonido de la ruleta\",\"ticks\":1}"
+    },
+    {
+      "nombre": "El botón se bloquea mientras gira",
+      "ok": true,
+      "detalle": "{\"deshabilitado\":true,\"texto\":\"Girando…\"}"
+    },
+    {
+      "nombre": "La ruleta selecciona un Salmo entre 1 y 150",
+      "ok": true,
+      "detalle": "Salmo 109"
+    },
+    {
+      "nombre": "La ruleta muestra el texto completo",
+      "ok": true,
+      "detalle": "31 versículos"
+    },
+    {
+      "nombre": "El eje de la ruleta coincide con el Salmo",
+      "ok": true,
+      "detalle": "eje=109"
+    },
+    {
+      "nombre": "La ruleta repica durante el giro",
+      "ok": true,
+      "detalle": "62 clics"
+    },
+    {
+      "nombre": "La ruleta suena al detenerse",
+      "ok": true,
+      "detalle": "1 carillón"
+    },
+    {
+      "nombre": "La ruleta puede girarse de nuevo",
+      "ok": true,
+      "detalle": "Salmo 4"
+    },
+    {
+      "nombre": "La ruleta se redimensiona sin deformarse",
+      "ok": true,
+      "detalle": "{\"client\":397,\"backing\":397,\"esperado\":397,\"dibujado\":true}"
+    },
+    {
+      "nombre": "El botón siguiente avanza un Salmo",
+      "ok": true,
+      "detalle": "Salmo 5"
+    },
+    {
+      "nombre": "El botón anterior retrocede un Salmo",
+      "ok": true,
+      "detalle": "Salmo 4"
+    },
+    {
+      "nombre": "El índice abre el Salmo 150",
+      "ok": true,
+      "detalle": "{\"titulo\":\"Salmo 150\",\"versiculos\":6,\"actual\":\"150\"}"
+    },
+    {
+      "nombre": "El índice marca el Salmo actual",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Los 150 Salmos se abren con su texto completo",
+      "ok": true,
+      "detalle": "{\"revisados\":150,\"totalFallos\":0,\"fallos\":[]}"
+    },
+    {
+      "nombre": "Copiar ofrece confirmación",
+      "ok": true,
+      "detalle": "Salmo 150 copiado al portapapeles."
+    },
+    {
+      "nombre": "El portapapeles contiene el Salmo completo",
+      "ok": true,
+      "detalle": "Salmo 150\r · \r · 1 Aleluya. ALABAD á Dios en su santuario: Alaba"
+    },
+    {
+      "nombre": "Al imprimir solo se ve el Salmo seleccionado",
+      "ok": true,
+      "detalle": "{\"controles\":false,\"indice\":false,\"logotipo\":false,\"lector\":true,\"cabeceraImpresa\":true,\"acciones\":false}"
+    },
+    {
+      "nombre": "El pie dice «Realizado por Consorcioweb»",
+      "ok": true,
+      "detalle": "Realizado por Consorcioweb"
+    },
+    {
+      "nombre": "La marca de agua mide 8 cm × 1 cm",
+      "ok": true,
+      "detalle": "8.00 cm × 1.00 cm"
+    },
+    {
+      "nombre": "Existe el botón Escuchar",
+      "ok": true,
+      "detalle": "Escuchar"
+    },
+    {
+      "nombre": "La voz predeterminada es Español Neutro",
+      "ok": true,
+      "detalle": "Predeterminado Español Neutro"
+    },
+    {
+      "nombre": "Escuchar inicia la lectura y ofrece Detener",
+      "ok": true,
+      "detalle": "{\"pressed\":\"true\",\"texto\":\"Detener\",\"hablando\":true}"
+    },
+    {
+      "nombre": "Cambiar de Salmo detiene la lectura",
+      "ok": true,
+      "detalle": "{\"pressed\":\"false\",\"texto\":\"Escuchar\"}"
+    },
+    {
+      "nombre": "Sin errores de JavaScript en consola",
+      "ok": true,
+      "detalle": ""
+    }
+  ],
+  "erroresConsola": []
+}
